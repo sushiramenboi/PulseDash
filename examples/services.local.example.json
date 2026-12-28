@@ -1,0 +1,9 @@
+{
+  "targets": [
+    {"name": "website", "url": "http://127.0.0.1:3000/", "interval_seconds": 5, "slow_ms": 850},
+    {"name": "api", "url": "http://127.0.0.1:8000/health", "interval_seconds": 5, "slow_ms": 350}
+  ],
+  "depends_on": {
+    "website": ["api"]
+  }
+}

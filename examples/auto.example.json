@@ -1,0 +1,6 @@
+{
+  "hosts": [
+    {"name": "Workstation", "directory": ".."},
+    {"name": "Linux-Lab", "ssh": "linux.example", "discovery": "auto", "docker_engine": "auto", "directory": "/"}
+  ]
+}

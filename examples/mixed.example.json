@@ -1,0 +1,8 @@
+{
+  "hosts": [
+    {"name":"This-PC","directory":".."},
+    {"name":"Lab-Mac","ssh":"mac.example","directory":"/Users"},
+    {"name":"Lab-Linux","ssh":"linux.example","directory":"/srv"},
+    {"name":"Lab-Windows","ssh":"windows.example","directory":"C:\\Users"}
+  ]
+}

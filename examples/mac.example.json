@@ -1,0 +1,9 @@
+{
+  "hosts": [
+    {
+      "name": "MacBook",
+      "directory": "..",
+      "checks": {}
+    }
+  ]
+}

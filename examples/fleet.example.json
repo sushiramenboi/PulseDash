@@ -1,0 +1,29 @@
+{
+  "hosts": [
+    {
+      "name": "MacBook",
+      "directory": ".."
+    },
+    {
+      "name": "Ubuntu-Demo",
+      "ssh": "linux.example",
+      "directory": "/srv",
+      "services": ["ssh", "cron"],
+      "checks": {
+        "docker": true,
+        "targets": [
+          {"name": "website", "url": "https://site.example/", "interval_seconds": 30},
+          {"name": "api", "url": "https://site.example/api/health", "interval_seconds": 30}
+        ],
+        "databases": [
+          {"name": "postgres", "engine": "postgres", "port": 5432},
+          {"name": "mysql", "engine": "mysql", "port": 3306}
+        ],
+        "depends_on": {
+          "website": ["api"],
+          "api": ["postgres"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "targets": [
+    {"name":"demo-shop", "url":"http://127.0.0.1:3000/", "interval_seconds":10, "slow_ms":1000},
+    {"name":"api", "url":"http://127.0.0.1:8000/health", "interval_seconds":5, "timeout_seconds":3, "slow_ms":750}
+  ],
+  "databases": [
+    {"name":"postgres", "engine":"postgres", "port":5432},
+    {"name":"mysql", "engine":"mysql", "port":3306}
+  ],
+  "docker": false,
+  "logs": [],
+  "depends_on": {"demo-shop":["api"], "api":["postgres"]}
+}

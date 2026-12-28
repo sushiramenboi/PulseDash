@@ -1,0 +1,293 @@
+// Package model contains immutable observations shared by collectors and the UI.
+package model
+
+import (
+	"encoding/json"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	OK       = "ok"
+	Slow     = "slow"
+	Down     = "down"
+	Unknown  = "unknown"
+	Denied   = "denied"
+	Limited  = "limited"
+	Rejected = "rejected"
+	Info     = "info"
+	Error    = "error"
+	Warn     = "warn"
+)
+
+// Negative percentages and rates mean no usable measurement.
+type Host struct {
+	CPU         float64 `json:"cpu_percent"`
+	MemoryUsed  uint64  `json:"memory_used_bytes"`
+	MemoryTotal uint64  `json:"memory_total_bytes"`
+	DiskUsed    uint64  `json:"disk_used_bytes"`
+	DiskTotal   uint64  `json:"disk_total_bytes"`
+	Receive     float64 `json:"rx_bytes_per_sec"`
+	Send        float64 `json:"tx_bytes_per_sec"`
+	Read        float64 `json:"read_bytes_per_sec"`
+	Write       float64 `json:"write_bytes_per_sec"`
+	Uptime      int64   `json:"uptime_seconds"`
+}
+
+func Percent(used, total uint64) float64 {
+	if total == 0 {
+		return -1
+	}
+	return 100 * float64(used) / float64(total)
+}
+
+// Restricted responses prove that an HTTP peer replied. They provide no
+// evidence that the monitored application is either healthy or offline.
+func Restricted(state string) bool { return state == Denied || state == Limited || state == Rejected }
+
+type Web struct {
+	OnServer   bool    `json:"on_server,omitempty"`
+	Samples    int     `json:"baseline_samples,omitempty"`
+	Median     float64 `json:"baseline_median_ms,omitempty"`
+	Threshold  float64 `json:"anomaly_threshold_ms,omitempty"`
+	Anomaly    bool    `json:"anomaly,omitempty"`
+	Result     string  `json:"result,omitempty"`
+	RetryAfter int     `json:"retry_after_seconds,omitempty"`
+	Status     int     `json:"status"`
+	DNS        float64 `json:"dns_ms"`
+	Connect    float64 `json:"connect_ms"`
+	TLS        float64 `json:"tls_ms"`
+	FirstByte  float64 `json:"first_byte_ms"`
+	Reused     bool    `json:"reused"`
+	Bytes      int64   `json:"bytes_read"`
+	Truncated  bool    `json:"truncated"`
+	CertDays   *int    `json:"cert_days,omitempty"`
+}
+
+// Port stores a container port, optional publication and a coarse bind scope.
+type Port struct {
+	PrivatePort int
+	PublicPort  int
+	Type        string
+	IP          string
+}
+
+func Ports(ports []Port) []Port {
+	var out []Port
+	for _, p := range ports {
+		if p.PrivatePort < 1 || p.PrivatePort > 65535 || p.PublicPort < 0 || p.PublicPort > 65535 || (p.Type != "tcp" && p.Type != "udp" && p.Type != "sctp") {
+			continue
+		}
+		switch p.IP {
+		case "0.0.0.0", "127.0.0.1", "", "v4":
+			p.IP = "v4"
+		case "::", "::1", "v6":
+			p.IP = "v6"
+		default:
+			p.IP = "bound"
+		}
+		if !slices.Contains(out, p) {
+			out = append(out, p)
+		}
+		if len(out) >= 64 {
+			break
+		}
+	}
+	return out
+}
+
+// Retain a small set of engine names, never a private registry or tag.
+func ImageHint(image string) string {
+	base := image[strings.LastIndex(image, "/")+1:]
+	name, _, _ := strings.Cut(base, ":")
+	name, _, _ = strings.Cut(name, "@")
+	switch name {
+	case "postgres", "postgresql", "mysql", "mariadb", "timescaledb", "nginx", "caddy", "httpd", "traefik", "apache", "tomcat":
+		return name
+	}
+	return ""
+}
+
+type Container struct {
+	Service string  `json:"service_hint,omitempty"`
+	Engine  string  `json:"engine,omitempty"`
+	Ports   []Port  `json:"ports,omitempty"`
+	Running bool    `json:"running,omitempty"`
+	ID      string  `json:"-"`
+	CPU     float64 `json:"cpu_percent"`
+	Memory  uint64  `json:"memory_bytes"`
+	Limit   uint64  `json:"memory_limit_bytes"`
+	RX      uint64  `json:"rx_bytes"`
+	TX      uint64  `json:"tx_bytes"`
+	Read    uint64  `json:"read_bytes"`
+	Write   uint64  `json:"write_bytes"`
+	Health  string  `json:"health"`
+}
+
+type Database struct {
+	Engine        string `json:"engine"`
+	Authenticated bool   `json:"authenticated"`
+	Sessions      int    `json:"sessions"`
+	Active        int    `json:"active"`
+	Waiting       int    `json:"waiting"`
+}
+
+// Unauthenticated greeting checks carry no evidence about session counts.
+func (d Database) MarshalJSON() ([]byte, error) {
+	if !d.Authenticated {
+		return json.Marshal(struct {
+			Engine        string `json:"engine"`
+			Authenticated bool   `json:"authenticated"`
+		}{d.Engine, false})
+	}
+	type fields Database
+	return json.Marshal(fields(d))
+}
+
+type Reading struct {
+	Name      string        `json:"name"`
+	Kind      string        `json:"kind"`
+	State     string        `json:"state"`
+	Detail    string        `json:"detail"`
+	At        time.Time     `json:"observed_at"`
+	ValidFor  time.Duration `json:"-"`
+	Latency   float64       `json:"latency_ms,omitempty"`
+	Local     bool          `json:"local"`
+	Host      *Host         `json:"host,omitempty"`
+	Web       *Web          `json:"http,omitempty"`
+	Container *Container    `json:"container,omitempty"`
+	DB        *Database     `json:"database,omitempty"`
+}
+
+type Event struct {
+	CheckState             string    // Set only for state transitions generated by the engine.
+	At                     time.Time // observation time used for ordering and retention
+	Source, Level, Message string
+	Origin                 time.Time `json:"-"` // optional source timestamp, may differ from observation time
+}
+
+// Batch can atomically replace the Docker inventory, including an empty one.
+type Batch struct {
+	Readings []Reading
+	Events   []Event
+	Docker   bool
+	Dropped  uint64
+}
+
+type Incident struct {
+	At              time.Time
+	Source, Symptom string
+	Evidence        []Event
+	Related         []string
+	Recovered       time.Time
+}
+
+type Frame struct {
+	At       time.Time
+	Readings []Reading
+	Dropped  uint64
+}
+
+func (f Frame) Find(name string) (Reading, bool) {
+	for _, r := range f.Readings {
+		if r.Name == name {
+			return r, true
+		}
+	}
+	return Reading{}, false
+}
+
+type Timeline struct {
+	Depends   map[string][]string
+	Frames    []Frame
+	Events    []Event
+	Incidents []Incident
+}
+
+func (t Timeline) Latest() Frame {
+	if len(t.Frames) == 0 {
+		return Frame{}
+	}
+	return t.Frames[len(t.Frames)-1]
+}
+
+// Through provides a causal view. It hides evidence recorded after the cursor.
+func (t Timeline) Through(at time.Time) Timeline {
+	for len(t.Frames) > 1 && t.Latest().At.After(at) {
+		t.Frames = t.Frames[:len(t.Frames)-1]
+	}
+	for len(t.Events) > 0 && t.Events[len(t.Events)-1].At.After(at) {
+		t.Events = t.Events[:len(t.Events)-1]
+	}
+	out := make([]Incident, 0, len(t.Incidents))
+	for _, i := range t.Incidents {
+		if i.At.After(at) {
+			continue
+		}
+		if i.Recovered.After(at) {
+			i.Recovered = time.Time{}
+		}
+		for len(i.Evidence) > 0 && i.Evidence[len(i.Evidence)-1].At.After(at) {
+			i.Evidence = i.Evidence[:len(i.Evidence)-1]
+		}
+		out = append(out, i)
+	}
+	t.Incidents = out
+	return t
+}
+
+// Grouped rolls an escalation and its observed upstream failures into the
+// downstream symptom. Group after applying a rewind cursor so later failures
+// cannot change the story the operator sees earlier in the timeline.
+func (t Timeline) Grouped() Timeline {
+	if len(t.Incidents) < 2 {
+		return t
+	}
+	out := make([]Incident, 0, len(t.Incidents))
+	for _, next := range t.Incidents {
+		kept := out[:0]
+		for _, prev := range out {
+			matched := prev.Source == next.Source
+			for _, signal := range next.Evidence {
+				if signal.Source == prev.Source && !signal.At.Before(prev.At) && !signal.At.After(next.At) {
+					matched = true
+					break
+				}
+			}
+			open := prev.Recovered.IsZero() || prev.Recovered.After(next.At)
+			if !matched || !open || next.At.Sub(prev.At) > 20*time.Second {
+				kept = append(kept, prev)
+				continue
+			}
+			if prev.Source != next.Source {
+				next.Related = append(next.Related, prev.Source)
+			}
+			next.Related = append(next.Related, prev.Related...)
+		}
+		out = append(kept, next)
+	}
+	t.Incidents = out
+	return t
+}
+
+// PortSummary de-duplicates the usual IPv4/IPv6 pair and shows host → container.
+func (c *Container) PortSummary() string {
+	var values []string
+	for _, p := range c.Ports {
+		port := strconv.Itoa(p.PrivatePort)
+		if p.PublicPort > 0 {
+			port = strconv.Itoa(p.PublicPort) + "→" + port
+		} else {
+			port += " internal"
+		}
+		if p.Type != "tcp" {
+			port += "/" + p.Type
+		}
+		if !slices.Contains(values, port) {
+			values = append(values, port)
+		}
+	}
+	return strings.Join(values, ", ")
+}
