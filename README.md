@@ -4,9 +4,11 @@ PulseDash is a terminal dashboard for macOS, Linux, and Windows. Use it to watch
 
 See CPU, memory, disk, and network activity alongside Docker containers, processes, API checks, databases, and logs. If a container stops, you can check its exit code and recent logs on the same screen.
 
+![PulseDash offline demo showing a stopped n8n container and its exit code in the logs](docs/dashboard.svg)
+
 ## Quick start
 
-This repository currently contains the guide only. If you already have the PulseDash bundle, extract it and open a terminal in the `PulseDash` folder.
+This is a project preview. The source and installers aren’t published here yet. If you have the PulseDash ZIP, extract it and open a terminal in the `PulseDash` folder.
 
 | Platform | Offline demo | Start monitoring |
 | --- | --- | --- |

@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1128" height="648" viewBox="0 0 1128 648" role="img" aria-labelledby="title desc">
+<title id="title">PulseDash in offline demo mode</title>
+<desc id="desc">The Docker panel highlights a stopped n8n container. The logs show that it exited with code 1. System, network, API, database, service and file panels share the same terminal.</desc>
+<rect width="1128" height="648" fill="#0b121d" rx="12"/>
+<g font-family="Menlo,Consolas,DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
+<rect x="24" y="24" width="110" height="20" fill="#65e0f0"/>
+<text x="34" y="39" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#071723" font-weight="bold">PulseDash</text>
+<text x="154" y="39" textLength="120" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[1] Overview</text>
+<text x="304" y="39" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">│</text>
+<text x="344" y="39" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">● Ubuntu-Demo</text>
+<text x="504" y="39" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">│   SSH (simulated)</text>
+<text x="954" y="39" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#bf9afd">DEMO</text>
+<text x="1024" y="39" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">14:32:10</text>
+<text x="34" y="59" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[S]</text>
+<text x="74" y="59" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Servers</text>
+<rect x="174" y="44" width="150" height="20" fill="#7bf0a5"/>
+<text x="184" y="59" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#071723" font-weight="bold">▸ Ubuntu-Demo</text>
+<text x="354" y="59" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">●</text>
+<text x="374" y="59" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">MacBook</text>
+<text x="474" y="59" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">●</text>
+<text x="494" y="59" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Web-Demo</text>
+<text x="604" y="59" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">●</text>
+<text x="624" y="59" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">DB-Demo</text>
+<text x="1024" y="59" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#ff7775" font-weight="bold">1 alert</text>
+<text x="24" y="79" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="54" y="79" textLength="290" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[2] System   Ubuntu 26.04 LTS</text>
+<text x="354" y="79" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#6993af">───────────────────╮</text>
+<text x="564" y="79" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="594" y="79" textLength="290" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[3] Network   eth0 · last 60s</text>
+<text x="894" y="79" textLength="210" lengthAdjust="spacingAndGlyphs" fill="#6993af">────────────────────╮</text>
+<text x="24" y="99" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="99" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">CPU</text>
+<text x="94" y="99" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">▉▉▉▉▉</text>
+<text x="144" y="99" textLength="180" lengthAdjust="spacingAndGlyphs" fill="#34465a">░░░░░░░░░░░░░░░░░░</text>
+<text x="344" y="99" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">23%         8 cores</text>
+<text x="544" y="99" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="564" y="99" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="99" textLength="260" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">▁▁ ▃██▂      ▅▅▅  ▁▁▁   ▅▁</text>
+<text x="1094" y="99" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="119" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="119" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">RAM</text>
+<text x="94" y="119" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉</text>
+<text x="244" y="119" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#34465a">░░░░░░░░</text>
+<text x="344" y="119" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">66%       21G / 32G</text>
+<text x="544" y="119" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="564" y="119" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="584" y="119" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">↓ RX</text>
+<text x="634" y="119" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">45.2 Mbps</text>
+<text x="754" y="119" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">███████▆▆▆▄▅▅███▇▇███▇█████▅▆▆▅▆▆</text>
+<text x="1094" y="119" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="139" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="139" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Disk</text>
+<text x="94" y="139" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">▉▉▉▉▉▉▉▉▉▉</text>
+<text x="194" y="139" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#34465a">░░░░░░░░░░░░░</text>
+<text x="344" y="139" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">45%    450G / 1000G</text>
+<text x="544" y="139" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="564" y="139" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="139" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#bf9afd">▅██▇▅▄▄▄▁     ▃▅▅▅▆██▇▃▃▃▃      ▂</text>
+<text x="1094" y="139" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="159" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="544" y="159" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="564" y="159" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="584" y="159" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#bf9afd">↑ TX</text>
+<text x="634" y="159" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">12.8 Mbps</text>
+<text x="754" y="159" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#bf9afd">█████████▆▇██▇████████████▇▅█████</text>
+<text x="1094" y="159" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="179" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="179" textLength="490" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Temp 54°C   Uptime 24d 06h              Load 0.82</text>
+<text x="544" y="179" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="564" y="179" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="584" y="179" textLength="310" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">142 TCP   0.2% loss   18 ms RTT</text>
+<text x="1094" y="179" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="199" textLength="530" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰───────────────────────────────────────────────────╯</text>
+<text x="564" y="199" textLength="540" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰────────────────────────────────────────────────────╯</text>
+<text x="24" y="219" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">╔</text>
+<rect x="34" y="204" width="330" height="20" fill="#65e0f0"/>
+<text x="34" y="219" textLength="120" lengthAdjust="spacingAndGlyphs" fill="#071723" font-weight="bold">▶ [4] Docker</text>
+<text x="364" y="219" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">╗</text>
+<text x="384" y="219" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="414" y="219" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[5] Websites &amp; APIs</text>
+<text x="614" y="219" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#6993af">────────────╮</text>
+<text x="754" y="219" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="784" y="219" textLength="240" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[7] Processes &amp; services</text>
+<text x="1034" y="219" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#6993af">──────╮</text>
+<text x="24" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="239" textLength="270" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">Container  CPU   RAM  State</text>
+<text x="364" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="404" y="239" textLength="110" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">/api/health</text>
+<text x="614" y="239" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">200</text>
+<text x="674" y="239" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">85 ms</text>
+<text x="734" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="804" y="239" textLength="280" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">PID Process       CPU    RAM</text>
+<text x="1094" y="239" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="259" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">fastapi     8%  512M</text>
+<text x="264" y="259" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Up</text>
+<text x="364" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="404" y="259" textLength="110" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">example.com</text>
+<text x="614" y="259" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">200</text>
+<text x="674" y="259" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">32 ms</text>
+<text x="734" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="794" y="259" textLength="290" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">1842 postgres      12%   2.4G</text>
+<text x="1094" y="259" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<rect x="44" y="264" width="310" height="20" fill="#432330"/>
+<text x="44" y="279" textLength="280" lengthAdjust="spacingAndGlyphs" fill="#ff9994" font-weight="bold">n8n          —     —  Exited</text>
+<text x="364" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="404" y="279" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">store.example</text>
+<text x="614" y="279" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">200</text>
+<text x="664" y="279" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">142 ms</text>
+<text x="734" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="794" y="279" textLength="290" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">2281 uvicorn        8%   512M</text>
+<text x="1094" y="279" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="299" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="299" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">nextjs      4%  320M</text>
+<text x="264" y="299" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Up</text>
+<text x="364" y="299" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="299" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰──────────────────────────────────╯</text>
+<text x="754" y="299" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="794" y="299" textLength="290" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">3150 node           4%   320M</text>
+<text x="1094" y="299" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="319" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="319" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">nginx       1%   42M</text>
+<text x="264" y="319" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Up</text>
+<text x="364" y="319" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="319" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="414" y="319" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[6] Databases</text>
+<text x="554" y="319" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#6993af">──────────────────╮</text>
+<text x="754" y="319" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="804" y="319" textLength="280" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">109 nginx          1%    42M</text>
+<text x="1094" y="319" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="339" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">postgres   12%  2.4G</text>
+<text x="264" y="339" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Up</text>
+<text x="364" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="404" y="339" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">MySQL</text>
+<text x="574" y="339" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">6 conns</text>
+<text x="684" y="339" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">3 ms</text>
+<text x="734" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="339" textLength="310" lengthAdjust="spacingAndGlyphs" fill="#6993af">───────────────────────────────</text>
+<text x="1094" y="339" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="359" textLength="310" lengthAdjust="spacingAndGlyphs" fill="#6993af">───────────────────────────────</text>
+<text x="364" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="404" y="359" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">PostgreSQL</text>
+<text x="564" y="359" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">18 conns</text>
+<text x="684" y="359" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">4 ms</text>
+<text x="734" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="359" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">sshd</text>
+<text x="1004" y="359" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">● active</text>
+<text x="1094" y="359" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="44" y="379" textLength="210" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">4 running   1 stopped</text>
+<text x="364" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">║</text>
+<text x="384" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="734" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="379" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">cron</text>
+<text x="1004" y="379" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">● active</text>
+<text x="1094" y="379" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="399" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">╚═════════════════════════════════╝</text>
+<text x="384" y="399" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰──────────────────────────────────╯</text>
+<text x="754" y="399" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰─────────────────────────────────╯</text>
+<text x="24" y="419" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="54" y="419" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[8] Logs &amp; alerts</text>
+<text x="234" y="419" textLength="510" lengthAdjust="spacingAndGlyphs" fill="#6993af">──────────────────────────────────────────────────╮</text>
+<text x="754" y="419" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭─</text>
+<text x="784" y="419" textLength="160" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[9] Files   /srv</text>
+<text x="954" y="419" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#6993af">──────────────╮</text>
+<text x="24" y="439" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="439" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">14:32:09</text>
+<text x="144" y="439" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#ff7775" font-weight="bold">ERROR</text>
+<text x="204" y="439" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">docker</text>
+<text x="344" y="439" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#ff7775" font-weight="bold">n8n exited with code 1</text>
+<text x="734" y="439" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="439" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="439" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">demo-shop/</text>
+<text x="1094" y="439" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="459" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="459" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">14:32:07</text>
+<text x="144" y="459" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">INFO</text>
+<text x="204" y="459" textLength="370" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">fastapi       GET /api/health  200 OK</text>
+<text x="734" y="459" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="459" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="459" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">backups/</text>
+<text x="1094" y="459" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="479" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="479" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">14:32:04</text>
+<text x="144" y="479" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">INFO</text>
+<text x="204" y="479" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">postgres      Checkpoint complete</text>
+<text x="734" y="479" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="479" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="479" textLength="120" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">compose.yaml</text>
+<text x="1094" y="479" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="499" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="499" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">14:32:02</text>
+<text x="144" y="499" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">INFO</text>
+<text x="204" y="499" textLength="380" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">ssh           Connected to Ubuntu-Demo</text>
+<text x="734" y="499" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="499" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="774" y="499" textLength="120" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">.env.example</text>
+<text x="1094" y="499" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="519" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="519" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#9ab3cc">14:31:59</text>
+<text x="144" y="519" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">INFO</text>
+<text x="204" y="519" textLength="370" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">fastapi       GET /api/health  200 OK</text>
+<text x="734" y="519" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="754" y="519" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="1094" y="519" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="539" textLength="720" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰──────────────────────────────────────────────────────────────────────╯</text>
+<text x="754" y="539" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰─────────────────────────────────╯</text>
+<text x="24" y="559" textLength="1080" lengthAdjust="spacingAndGlyphs" fill="#6993af">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="24" y="579" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="44" y="579" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#64e1f0" font-weight="bold">[T] SSH</text>
+<text x="144" y="579" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">demo@ubuntu-demo:/srv$</text>
+<text x="374" y="579" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">█</text>
+<text x="1094" y="579" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6993af">│</text>
+<text x="24" y="599" textLength="1080" lengthAdjust="spacingAndGlyphs" fill="#6993af">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="34" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">A</text>
+<text x="54" y="619" textLength="110" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">All servers</text>
+<text x="194" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">S</text>
+<text x="214" y="619" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Servers</text>
+<text x="314" y="619" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Tab</text>
+<text x="354" y="619" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Focus</text>
+<text x="434" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">↵</text>
+<text x="454" y="619" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Inspect</text>
+<text x="554" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">P</text>
+<text x="574" y="619" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Pause</text>
+<text x="654" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">I</text>
+<text x="674" y="619" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Incidents</text>
+<text x="794" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">?</text>
+<text x="814" y="619" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Help</text>
+<text x="884" y="619" textLength="10" lengthAdjust="spacingAndGlyphs" fill="#6eeb9f" font-weight="bold">Q</text>
+<text x="904" y="619" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#e0eaf7">Quit</text>
+</g>
+</svg>
