@@ -1,4 +1,4 @@
-"""Build and verify a single offline bundle on macOS. Never publish or connect."""
+"""Build the offline bundle and GitHub release assets on macOS without uploading."""
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -15,6 +15,7 @@ VERSION = re.search(r'const Version = "([0-9.]+)"', (ROOT/"internal/dashboard/op
 OUT = ROOT/"dist"/("v"+VERSION)
 BUNDLE = OUT/f"PulseDash-{VERSION}-all-platforms.zip"
 TARGETS = {"amd64":"x64","arm64":"arm64"}
+INSTALL_TARGETS = ("macos", "linux-x64", "linux-arm64")
 SHELL = """#!/bin/sh
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -48,6 +49,26 @@ exit /b %errorlevel%
 
 def run(*args,**kwargs):
     return subprocess.run(args,cwd=ROOT,check=True,**kwargs)
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+def stage_installer(root):
+    # Pin the exact, signed or statically linked binaries from this build.
+    # Only the release copy changes. Maintainers can review and copy it back.
+    script = (ROOT / "install.sh").read_text()
+    script, count = re.subn(r"(?m)^version='[^']*'$", f"version='{VERSION}'", script)
+    assert count == 1
+    for platform in INSTALL_TARGETS:
+        binary = root / "bin" / platform / "pulse"
+        asset = "pulse-" + platform
+        pattern = rf"(?m)^  {re.escape(asset)}\) expected='[0-9a-f]{{64}}' ;;$"
+        script, count = re.subn(pattern, f"  {asset}) expected='{digest(binary)}' ;;", script)
+        assert count == 1, asset
+    installer = root / "install.sh"
+    installer.write_text(script)
+    installer.chmod(0o755)
+    run("sh", "-n", installer)
 
 def target(osname,arch,dest):
     env=dict(os.environ,GOOS=osname,GOARCH=arch,CGO_ENABLED="1" if osname=="darwin" else "0",
@@ -101,8 +122,9 @@ def bundle():
             (root/name).chmod(0o755)
         for p in binaries.rglob("pulse"):
             p.chmod(0o755)
+        stage_installer(root)
         files=sorted(p for p in root.rglob("*") if p.is_file())
-        manifest="".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for p in files)
+        manifest="".join(f"{digest(p)}  {p.relative_to(root)}\n" for p in files)
         (root/"SHA256SUMS").write_text(manifest)
         files.append(root/"SHA256SUMS")
         run(root/"pulse","validate","--fleet",root/"examples/mixed.example.json")
@@ -119,7 +141,13 @@ def bundle():
                 dst.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy(src,dst)
         shutil.copyfile(tmp/BUNDLE.name,BUNDLE)
-        (OUT/"SHA256SUMS").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(OUT)}\n" for p in [BUNDLE]+sorted(x for x in (OUT/"bin").rglob("*") if x.is_file())))
+        assets = [BUNDLE, OUT / "install.sh"]
+        shutil.copy(root / "install.sh", OUT / "install.sh")
+        for platform in INSTALL_TARGETS:
+            asset = OUT / ("pulse-" + platform)
+            shutil.copy(binaries / platform / "pulse", asset)
+            assets.append(asset)
+        (OUT/"SHA256SUMS").write_text("".join(f"{digest(p)}  {p.name}\n" for p in assets))
         print(f"Verified {len(files)} files in {BUNDLE.name}")
 
 if __name__=="__main__":

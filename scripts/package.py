@@ -10,7 +10,7 @@ def package(output):
     output.mkdir(exist_ok=True, parents=True)
     archive = output / "PulseDash-macOS-arm64.zip"
     paths = [root / p for p in ["pulse", "README.md", "Demo.command", "Start.command",
-                                 "Makefile", "go.mod", ".gitignore"]]
+                                 "Makefile", "go.mod", ".gitignore", "install.sh"]]
     for folder, pattern in [("cmd", "*.go"), ("internal", "*.go"), ("docs", "*.md"), ("docs", "*.svg"),
                             ("scripts", "*.py"), ("examples", "*.example.json")]:
         paths.extend(sorted((root / folder).rglob(pattern)))

@@ -2,9 +2,25 @@
 
 PulseDash 1.2.0 is a keyboard-driven monitoring dashboard for macOS, Linux and Windows. It can show local readings, connect to a remote computer over SSH, or compare several hosts in the same session. The dashboard includes resource history, network rates, Docker, website and API checks, PostgreSQL and MySQL, processes, services, logs and file metadata.
 
-## Run the app
+## Install on Linux or macOS
 
-Extract the whole `PulseDash-1.2.0-all-platforms.zip` archive and open a terminal in the extracted `PulseDash` folder. The launcher selects the binary for this computer.
+Run this line in Bash or Zsh to install or update PulseDash for your account.
+
+```sh
+curl -fsSL --retry 3 https://github.com/sushiramenboi/PulseDash/releases/latest/download/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+```
+
+Run `pulse` from any directory, or use `pulse local` to start monitoring immediately. Docker is optional. For the examples below, use `pulse` in place of `./pulse` after installing.
+
+The [installer](../install.sh) uses curl and either `sha256sum` or `shasum`. It checks the executable against the SHA-256 pinned in the installer before moving it into `~/.local/bin/pulse`. The adjacent `.pulsedash.sha256` file identifies managed installations for updates. The installer stops if it finds an unrelated `pulse` command.
+
+The final `export` makes the command available in your current terminal. If needed, the installer adds a PATH entry to `.zshrc` for Zsh, or to `.bashrc` and the active login profile for Bash. If you manage shell settings with symlinks or use another shell, add `~/.local/bin` to PATH in your own configuration.
+
+To uninstall, remove `~/.local/bin/pulse` and `~/.local/bin/.pulsedash.sha256`. Saved server profiles stay in place. If no other tools use that directory, you can also remove the two lines beginning with the `# PulseDash user bin` comment from the shell files the installer listed.
+
+## Run the portable ZIP
+
+Download [the all-platforms ZIP](https://github.com/sushiramenboi/PulseDash/releases/latest), extract the whole archive and open a terminal in the extracted `PulseDash` folder. The launcher selects the binary for this computer.
 
 | System | Start the dashboard | Standalone executable inside the ZIP |
 | --- | --- | --- |
@@ -168,4 +184,6 @@ make race
 make release
 ```
 
-The integration tests use private pseudo-terminals, temporary files and an isolated SSH substitute. They exercise the Mac collector directly, simulate Linux system files and simulate Windows SSH responses. A native Windows test covers PowerShell and the local console-independent collectors when run there. Use `go test ./...` on the target OS for native tests. No deployment or publication step is part of the build.
+The integration tests use private pseudo-terminals, temporary files and an isolated SSH substitute. They exercise the Mac collector directly, simulate Linux system files and simulate Windows SSH responses. A native Windows test covers PowerShell and the local console-independent collectors when run there. Use `go test ./...` on the target OS for native tests.
+
+`make release` also generates `install.sh` with the version and hashes of the three standalone Unix binaries. It tests installation and updates offline in temporary home directories. Before tagging, review and copy the generated `install.sh` back to the repository root if it changed. Publish the files listed in the output directory’s `SHA256SUMS` along with that checksum file. The build itself uploads nothing.

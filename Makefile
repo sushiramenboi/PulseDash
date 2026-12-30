@@ -45,3 +45,4 @@ package-mac: build
 
 release:
 	$(PYTHON) -B scripts/release.py
+	$(PYTHON) -B scripts/test_install.py

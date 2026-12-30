@@ -1,0 +1,36 @@
+name: Verify public installer
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  install:
+    if: github.repository == 'sushiramenboi/PulseDash' && !github.event.release.prerelease
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Install in a new home and run from another directory
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d)" SHELL=/bin/bash
+          export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          curl -fsSL --retry 3 https://github.com/sushiramenboi/PulseDash/releases/latest/download/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+          cd /
+          test "$(command -v pulse)" = "$HOME/.local/bin/pulse"
+          version="$(pulse --version)"
+          echo "$version"
+          if [[ -n "$TAG" ]]; then [[ "$version" == "PulseDash ${TAG#v} "* ]]; fi
+          pulse demo --once >/dev/null
+          pulse local --no-discovery --once >/dev/null
+          PATH=/usr/bin:/bin bash -c '. "$HOME/.bashrc" && pulse --version'
